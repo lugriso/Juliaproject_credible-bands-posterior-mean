@@ -38,3 +38,7 @@ figures/
 *.jl.cov
 *.jl.mem
 *.log
+
+# VS Code (ignore everything except settings.json)
+.vscode/*
+!.vscode/settings.json
