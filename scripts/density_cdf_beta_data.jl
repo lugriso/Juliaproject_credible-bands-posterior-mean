@@ -2,8 +2,8 @@ using Random
 using Distributions
 using Plots
 using StatsBase 
-
-# Simulate data from the true density (PDF) f*: 
+                                                           
+# Simulate data from the trude density (PDF) f*: 
 # f*(x) = 0.3 * Beta(x; 10, 25) + 0.7 * Beta(x; 25, 10)
 Random.seed!(1234)
 w1, w2 = 0.3, 0.7
@@ -56,8 +56,12 @@ p_cdf = plot(
 )
 plot!(p_cdf, grid, emp_cdf; linewidth=2, label="Empirical CDF (data)")
 
+mkpath("figures")
+savefig(p_cdf, "figures/true_cdf_n$(n).pdf")
+println("Saved figures/true_cdf_n$(n).pdf")
+
 # Save to figures/
 mkpath("figures")
 plot(p_pdf, p_cdf; layout=(1, 2), size=(1100, 420))
-savefig("figures/step1_beta_mixture_n$(n).pdf")
-println("Saved figures/step1_beta_mixture_n$(n).pdf")
+savefig("figures/histog, true_cdf_beta_mixture_n$(n).pdf")
+println("Saved figures/histog, true_cdf_beta_mixture_n$(n).pdf")
